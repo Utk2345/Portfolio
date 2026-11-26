@@ -240,6 +240,17 @@ em { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.065em; }
 .cs-facts div { display: grid; gap: .6rem; }
 .cs-facts span { font-family: var(--mono); font-size: .62rem; text-transform: uppercase; color: var(--ink-soft); }
 .cs-facts strong { font-size: clamp(1.15rem, 1.8vw, 1.6rem); font-weight: 500; letter-spacing: -.04em; line-height: 1.1; }
+.cs-gallery { padding-top: clamp(3rem, 6vw, 5rem); padding-bottom: clamp(3rem, 6vw, 5rem); border-bottom: 1px solid var(--line); }
+.cs-gallery__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); margin-top: 1.6rem; }
+.cs-shot { margin: 0; }
+.cs-shot:first-child { grid-column: 1 / -1; }
+/* the first shot spans the row, so an even count leaves the last one alone: let it span too */
+.cs-shot:last-child:nth-child(even) { grid-column: 1 / -1; }
+.cs-shot a { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--paper-deep); transition: border-color 220ms ease, box-shadow 220ms ease; }
+.cs-shot a:hover { border-color: var(--ink); box-shadow: 0 16px 28px rgba(25,26,23,.1); }
+.cs-shot img { display: block; width: 100%; height: auto; transition: transform 600ms cubic-bezier(.22,.75,.25,1); }
+.cs-shot a:hover img { transform: scale(1.015); }
+.cs-shot figcaption { margin-top: .7rem; font-family: var(--mono); font-size: .62rem; text-transform: uppercase; color: var(--ink-soft); line-height: 1.5; }
 .cs-section { display: grid; grid-template-columns: 72px minmax(0, .8fr) minmax(0, 1.5fr); gap: 2rem; padding-top: clamp(3.5rem, 7vw, 6rem); padding-bottom: clamp(3.5rem, 7vw, 6rem); border-bottom: 1px solid var(--line); }
 .cs-section h2 { margin: 0; font-size: clamp(2rem, 3.6vw, 3.4rem); line-height: .95; letter-spacing: -.065em; font-weight: 600; }
 .cs-section__content > p { margin: 0 0 1.1rem; max-width: 680px; color: var(--ink-soft); font-size: 1.05rem; line-height: 1.65; }
@@ -325,4 +336,5 @@ em { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.065em; }
   .cs-section { grid-template-columns: 1fr; gap: 1rem; }
   .cs-section__content { grid-column: 1; }
   .cs-points { grid-template-columns: 1fr; }
+  .cs-gallery__grid { grid-template-columns: 1fr; }
 }

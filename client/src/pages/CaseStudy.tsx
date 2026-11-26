@@ -54,6 +54,22 @@ export default function CaseStudy() {
           ))}
         </section>
 
+        {study.gallery && study.gallery.length > 0 && (
+          <section className="cs-gallery section-pad" aria-label={`${project.title} screenshots`}>
+            <p className="eyebrow">A look inside</p>
+            <div className="cs-gallery__grid">
+              {study.gallery.map((shot) => (
+                <figure key={shot.src} className="cs-shot reveal">
+                  <a href={shot.src} target="_blank" rel="noreferrer" aria-label={`Open full size: ${shot.caption}`}>
+                    <img src={shot.src} alt={shot.alt} loading="lazy" />
+                  </a>
+                  <figcaption>{shot.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
+
         {study.sections.map((section, index) => (
           <section key={section.heading} className="cs-section section-pad reveal">
             <span className="section-index">{String(index + 1).padStart(2, "0")}</span>

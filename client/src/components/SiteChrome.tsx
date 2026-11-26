@@ -4,6 +4,8 @@ import { useSiteTheme } from "@/hooks/useSiteTheme";
 
 export const GITHUB_URL = "https://github.com/Utk2345";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/utkarsha-vishwasu-1a59162b8";
+/** The PDF lives in client/public, so it is served from the site root. */
+export const RESUME_URL = "/Utkarsha-Vishwasu-Resume.pdf";
 
 /** On the home page, section links are plain hashes; elsewhere they point back to the home page. */
 function sectionHref(hash: string, onHome: boolean) {

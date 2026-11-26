@@ -6,6 +6,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
+  Download,
   Github,
   Mail,
   Pencil,
@@ -14,7 +15,7 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import { SiteFooter, SiteHeader, GITHUB_URL, LINKEDIN_URL } from "@/components/SiteChrome";
+import { SiteFooter, SiteHeader, GITHUB_URL, LINKEDIN_URL, RESUME_URL } from "@/components/SiteChrome";
 import { defaultProjects } from "@/data/projects";
 import type { Project, ProjectTheme } from "@/data/projects";
 import { useReveal } from "@/hooks/useReveal";
@@ -405,6 +406,7 @@ export default function Home() {
             <div className="hero-actions">
               <a className="button button--lime" href="#work">See the work <ArrowDownRight size={17} /></a>
               <a className="text-link" href="#contact-form">Let’s talk <ArrowUpRight size={15} /></a>
+              <a className="text-link" href={RESUME_URL} download>Résumé (PDF) <Download size={14} /></a>
             </div>
           </div>
           <div className="hero-note">
@@ -424,7 +426,7 @@ export default function Home() {
             <div><span>Based in</span><strong>Chhatrapati Sambhajinagar, India · Open to remote</strong></div>
             <div><span>Focus</span><strong>Full stack web · APIs and backend · UI/UX design</strong></div>
             <div><span>Stack</span><strong>TypeScript · React · Next.js · Node.js · Django · PostgreSQL · Redis</strong></div>
-            <div><span>Elsewhere</span><strong><a href={GITHUB_URL} target="_blank" rel="noreferrer">GitHub</a> · <a href={LINKEDIN_URL} target="_blank" rel="noreferrer">LinkedIn</a></strong></div>
+            <div><span>Elsewhere</span><strong><a href={GITHUB_URL} target="_blank" rel="noreferrer">GitHub</a> · <a href={LINKEDIN_URL} target="_blank" rel="noreferrer">LinkedIn</a> · <a href={RESUME_URL} download>Résumé</a></strong></div>
           </div>
         </section>
 

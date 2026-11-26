@@ -34,10 +34,11 @@ export const defaultProjects: Project[] = [
       "A Jira-style project management SaaS where every company gets its own isolated workspace: Kanban boards, sprints, custom workflows, webhooks and an audit log, built for small and mid-sized teams.",
     tags: ["Django REST", "React", "PostgreSQL RLS", "Celery", "Multi-tenant"],
     theme: "blue",
-    status: "Deploying",
+    status: "Beta",
+    liveUrl: "https://pm-platform-beta.vercel.app",
     sourceUrl: "https://github.com/Utk2345/pm-platform",
-    image: "/projects/og-image.png",
-    imageFit: "contain",
+    image: "/projects/hachi/landing.webp",
+    featuredImage: "/projects/hachi/board.webp",
     featured: true,
   },
   {
@@ -73,6 +74,8 @@ export type CaseStudy = {
   facts: { label: string; value: string }[];
   heroImage: string;
   heroImageFit?: "cover" | "contain";
+  /** Screenshots shown under "A look inside"; the first one spans the full width. */
+  gallery?: { src: string; alt: string; caption: string }[];
   sections: CaseStudySection[];
   next: string[];
 };
@@ -82,7 +85,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     slug: "hachi",
     tagline: "Project management for small teams, where every company's data stays in its own workspace.",
     role: "Solo: product, design, backend, frontend, infrastructure",
-    status: "Final stages, deployment in progress",
+    status: "Live in beta, free while in beta",
     stack: ["Django REST Framework", "PostgreSQL", "React", "TypeScript", "React Query", "Zustand", "Celery", "Redis", "Docker", "GitHub Actions"],
     facts: [
       { label: "Tests", value: "820+ backend · 290+ frontend" },
@@ -90,8 +93,21 @@ export const caseStudies: Record<string, CaseStudy> = {
       { label: "Coverage gate", value: "85% in CI" },
       { label: "Built in", value: "6 planned phases" },
     ],
-    heroImage: "/projects/og-image.png",
-    heroImageFit: "contain",
+    heroImage: "/projects/hachi/landing.webp",
+    gallery: [
+      { src: "/projects/hachi/board.webp", alt: "Hachi Kanban board with To Do, In Progress and Done columns", caption: "Kanban board with filters, swimlanes and a live \"updated\" indicator" },
+      { src: "/projects/hachi/backlog.webp", alt: "Hachi backlog list with status chips and bulk selection", caption: "Backlog with drag-to-reorder and sprint planning" },
+      { src: "/projects/hachi/workflow-graph.webp", alt: "Workflow editor showing statuses as a graph", caption: "Workflow editor: graph canvas" },
+      { src: "/projects/hachi/workflow-matrix.webp", alt: "Workflow editor transition matrix with role restrictions", caption: "Transition matrix with per-transition roles" },
+      { src: "/projects/hachi/create-issue.webp", alt: "Create issue modal with markdown editor, story points and sprint", caption: "Create issue: markdown, points, epics, sprints, attachments" },
+      { src: "/projects/hachi/audit-log.webp", alt: "Audit log table with actor, action, target and client columns", caption: "Append-only audit log with filters and CSV export" },
+      { src: "/projects/hachi/members.webp", alt: "Members and team access settings with roles and pending invitations", caption: "Members, roles and 7-day invitations" },
+      { src: "/projects/hachi/overview.webp", alt: "Workspace overview with getting-started checklist and recent events", caption: "Workspace overview with recent audit events" },
+      { src: "/projects/hachi/reports.webp", alt: "Issue aging report chart", caption: "Reports with chart and table views, CSV export by email" },
+      { src: "/projects/hachi/notifications.webp", alt: "Notification preferences per event and channel", caption: "Notification preferences and email digests" },
+      { src: "/projects/hachi/profile.webp", alt: "Profile and account settings with avatar upload and password change", caption: "Profile, password change and session management" },
+      { src: "/projects/hachi/login.webp", alt: "Hachi sign-in screen beside a sample board", caption: "Sign in" },
+    ],
     sections: [
       {
         heading: "The problem",
@@ -154,7 +170,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
     next: [
       "Plans, usage limits and Stripe billing",
-      "Production deployment with monitoring and backups",
+      "Monitoring, alerting and tested backups for the production deployment",
       "TOTP two-factor authentication",
       "A full accessibility pass and an external penetration test",
     ],
