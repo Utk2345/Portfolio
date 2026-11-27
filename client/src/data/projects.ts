@@ -38,7 +38,8 @@ export const defaultProjects: Project[] = [
     liveUrl: "https://pm-platform-beta.vercel.app",
     sourceUrl: "https://github.com/Utk2345/pm-platform",
     image: "/projects/hachi/landing.webp",
-    featuredImage: "/projects/hachi/board.webp",
+    featuredImage: "/projects/og-image.png", // logo in the "Featured work" block
+    imageFit: "contain",
     featured: true,
   },
   {
